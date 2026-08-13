@@ -5,7 +5,7 @@
     <tstamp/>
   </target>
 
-  <target name="compile" depends="init">
+  <target name="compile" depends="gitAllInOneStartApi,init">
     <mkdir dir="build"/>
     <javac srcdir="." destdir="build" includeantruntime="false" debug="true" />
   </target>
@@ -23,7 +23,7 @@
 	</copy>
   </target>
 
-  <target name="jar" depends="init, compile, configs">
+  <target name="jar" depends="gitAllInOneStartApi,init,compile,configs">
     <jar destfile="coffee.jar" basedir="build">
       <manifest>
         <attribute name="Main-Class" value="org.contikios.coffee.CoffeeManager"/>
@@ -32,4 +32,9 @@
     </jar>
   </target>
 
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

@@ -774,6 +774,8 @@ class SerialRadioCLI(cmd.Cmd):
     def _debug_callback(self, text: str):
         """Handle debug text from device."""
         import time
+import utils.transport
+import utils.session
         timestamp = time.time()
         for line in text.strip().split('\n'):
             if line:
